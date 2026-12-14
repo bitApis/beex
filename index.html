@@ -1,562 +1,488 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoBeeX - F&O & Global Stock Trading Platform | Coming Soon</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkbg: '#0b0e11',
-                        cardbg: '#141a23',
-                        cardborder: '#232d3f',
-                        accent: '#f0b90b',
-                        accenthover: '#d9a70a',
-                        muted: '#848e9c',
-                        greenprice: '#0ecb81',
-                        redprice: '#f6465d'
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0b0e11;
-            color: #eaecef;
-            overflow-x: hidden;
-        }
-        .crypto-card {
-            background-color: #12161c;
-            border: 1px solid #232d3f;
-            border-radius: 16px;
-            transition: all 0.3s ease;
-        }
-        .crypto-card:hover {
-            border-color: rgba(240, 185, 11, 0.4);
-            box-shadow: 0 10px 30px -10px rgba(240, 185, 11, 0.1);
-        }
-        .btn-amber {
-            background: linear-gradient(135deg, #f0b90b 0%, #f5a623 100%);
-            color: #0b0e11;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-        .btn-amber:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(240, 185, 11, 0.3);
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0e11;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #232d3f;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #f0b90b;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CryptoBeeX — Crypto, Stocks, Options, Perpetual, MCP</title>
+  <meta name="description" content="Trade crypto, stocks, options, and perpetuals on CryptoBeeX. Connect an MCP agent to the same markets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@420;520;640;720&family=IBM+Plex+Mono:wght@450;560&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5fb;
+      --card: #ffffff;
+      --line: #e7e4f2;
+      --text: #0b0e11;
+      --muted: #5c6570;
+      --purple: #6d4aff;
+      --purple-soft: #efeaff;
+      --green: #0f9f6e;
+      --red: #e11d48;
+      --gold: #c4841d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Instrument Sans", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(820px 420px at 92% -8%, rgba(109, 74, 255, 0.16), transparent 60%),
+        radial-gradient(640px 360px at -8% 12%, rgba(247, 147, 26, 0.12), transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0;
+      animation: rise 0.7s ease both;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 720; letter-spacing: -0.03em; }
+    .mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(160deg, #8d74ff, #6d4aff);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(109, 74, 255, 0.28);
+    }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 14px; }
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+      background: var(--purple); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    #markets, #crypto, #stocks, #options, #perpetual, #mcp { scroll-margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 42px; padding: 0 16px; border-radius: 999px;
+      background: var(--purple); color: #fff; font-weight: 640; font-size: 14px; border: 0;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { background: #5b38f0; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(109, 74, 255, 0.28); }
+    .btn.ghost { background: #fff; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+    .btn.ghost:hover { background: var(--purple-soft); color: var(--purple); }
+    .hero {
+      padding: 36px 0 18px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 42px; align-items: center;
+    }
+    .hero-copy { animation: rise 0.8s 0.05s ease both; }
+    .kicker {
+      color: var(--purple); font-family: "IBM Plex Mono", monospace;
+      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(46px, 6vw, 80px);
+      line-height: 0.92; letter-spacing: -0.055em; margin: 12px 0 16px; font-weight: 720;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #6d4aff, #9b87ff 40%, #f7931a);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-size: 180% 100%;
+      animation: shine 6s linear infinite;
+    }
+    .lede { color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 520px; margin: 0 0 26px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .domain { margin-top: 16px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+    .domain a { color: var(--purple); border-bottom: 1px solid #d9d0ff; }
+    .stage {
+      position: relative; height: 420px;
+      animation: rise 0.9s 0.12s ease both;
+    }
+    .orbit {
+      position: absolute; inset: 30px;
+      border: 1px dashed #ddd6fe; border-radius: 50%;
+      animation: spin 28s linear infinite;
+    }
+    .coin {
+      position: absolute; width: 58px; height: 58px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(36, 27, 58, 0.1);
+      animation: float 4.5s ease-in-out infinite;
+    }
+    .coin svg { width: 36px; height: 36px; display: block; }
+    .coin.c1 { top: 8%; left: 42%; animation-delay: 0s; }
+    .coin.c2 { top: 38%; right: 4%; animation-delay: 0.6s; }
+    .coin.c3 { bottom: 16%; left: 10%; animation-delay: 1.1s; }
+    .coin.c4 { top: 22%; left: 6%; width: 46px; height: 46px; animation-delay: 0.3s; }
+    .coin.c5 { bottom: 22%; right: 18%; width: 48px; height: 48px; animation-delay: 0.9s; }
+    .panel {
+      position: absolute; left: 18%; right: 12%; bottom: 36px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 50px rgba(36, 27, 58, 0.08);
+    }
+    .tape { display: flex; gap: 8px; overflow: hidden; margin-bottom: 10px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .tape-track { display: flex; gap: 8px; animation: marquee 16s linear infinite; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f8f7fc; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px 4px 4px;
+      font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--text); white-space: nowrap;
+    }
+    .chip svg { width: 18px; height: 18px; }
+    .up { color: var(--green); font-weight: 640; }
+    .down { color: var(--red); font-weight: 640; }
+    .book { display: grid; gap: 8px; }
+    .row {
+      display: grid; grid-template-columns: 1.4fr 0.7fr 0.6fr; align-items: center;
+      font-size: 13px; color: var(--muted);
+    }
+    .pair { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 640; }
+    .pair svg { width: 22px; height: 22px; }
+    .bar { height: 6px; border-radius: 99px; background: #efeaff; overflow: hidden; margin-top: 10px; }
+    .bar i {
+      display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg, #6d4aff, #20b26c);
+      animation: fill 1.4s 0.4s ease forwards;
+    }
+    .products {
+      display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 14px;
+      padding: 28px 0 8px;
+    }
+    .card {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+      background: var(--card); min-height: 210px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(36, 27, 58, 0.04);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      animation: rise 0.7s ease both;
+    }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.18s; }
+    .card:nth-child(4) { animation-delay: 0.24s; }
+    .card:nth-child(5) { animation-delay: 0.3s; }
+    .card:hover { transform: translateY(-6px); border-color: #d9d0ff; box-shadow: 0 18px 40px rgba(109, 74, 255, 0.12); }
+    .card.wide { grid-row: span 2; min-height: 440px; background: linear-gradient(180deg, #fff, #f7f4ff); }
+    .ico {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--purple-soft);
+    }
+    .tag { margin-top: 14px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    h2 { margin: 8px 0; font-size: 30px; letter-spacing: -0.04em; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .go { margin-top: 16px; color: var(--purple); font-weight: 720; font-size: 14px; }
+    .scene {
+      margin-top: 14px; height: 72px; border-radius: 14px;
+      background: #f8f7fc; border: 1px solid var(--line); overflow: hidden;
+    }
+    .scene svg { width: 100%; height: 72px; display: block; }
+    .shots {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin: 8px 0 18px;
+    }
+    .shot {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(36, 27, 58, 0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .shot:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(109, 74, 255, 0.12); }
+    .shot-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fbfafe;
+      font-size: 13px; font-weight: 640;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: #e4def8; }
+    .dots i:first-child { background: #f6b3bc; }
+    .dots i:nth-child(2) { background: #f3d48a; }
+    .dots i:nth-child(3) { background: #b7ebc9; }
+    .shot-bar span { margin-left: auto; color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 450; }
+    .shot img { display: block; width: 100%; height: 280px; object-fit: cover; object-position: top left; }
+    .shot figcaption { padding: 12px 14px 14px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .float-coins { display: flex; gap: 8px; margin-top: 22px; }
+    .float-coins span {
+      width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+      display: grid; place-items: center; box-shadow: 0 8px 16px rgba(36, 27, 58, 0.06);
+      animation: float 3.6s ease-in-out infinite;
+    }
+    .float-coins span:nth-child(2) { animation-delay: 0.4s; }
+    .float-coins span:nth-child(3) { animation-delay: 0.8s; }
+    .float-coins svg { width: 26px; height: 26px; }
+    .mcp {
+      margin: 22px 0 8px;
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: center;
+      border: 1px solid var(--line); border-radius: 28px; padding: 28px;
+      background: linear-gradient(120deg, #f4f0ff, #ffffff 46%);
+      animation: rise 0.8s ease both;
+    }
+    .term {
+      background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: 16px 18px;
+      font-family: "IBM Plex Mono", monospace; font-size: 13px; line-height: 1.85; color: #334155;
+      box-shadow: 0 12px 30px rgba(36, 27, 58, 0.05);
+    }
+    .term div { opacity: 0; animation: line 0.5s ease forwards; }
+    .term div:nth-child(1) { animation-delay: 0.2s; }
+    .term div:nth-child(2) { animation-delay: 0.45s; }
+    .term div:nth-child(3) { animation-delay: 0.7s; }
+    .term div:nth-child(4) { animation-delay: 0.95s; }
+    .term div:nth-child(5) { animation-delay: 1.2s; }
+    .term div:nth-child(6) { animation-delay: 1.45s; }
+    .term .g { color: var(--purple); }
+    .term .ok { color: var(--green); }
+    .cursor {
+      display: inline-block; width: 7px; height: 13px; background: var(--purple); margin-left: 4px;
+      vertical-align: -2px; animation: blink 1s steps(1) infinite;
+    }
+    footer {
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 26px 0 40px; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--purple); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes fill { to { width: 68%; } }
+    @keyframes shine { to { background-position: 180% 0; } }
+    @keyframes line { to { opacity: 1; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero, .products, .mcp, .shots { grid-template-columns: 1fr; }
+      .shot img { height: 220px; }
+      .card.wide { grid-row: auto; min-height: 280px; }
+      .stage { height: 380px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .term div { opacity: 1; }
+      .bar i { width: 68%; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-btc" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16" fill="#f7931a"/>
+      <path fill="#fff" d="M22.1 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6-1.3-.3.7-2.6-1.6-.4-.7 2.7-1-.3-2.2-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 .1.1.2.2.2h-.2l-1.1 4.5c-.1.2-.3.5-.7.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5 1.1.3-.7 2.8 1.6.4.7-2.7 1.3.3-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .6l.9-3.6c1.1.3 4.6.8 4.1 3zm.5-5.4c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.6 3.4 2.5z"/>
+    </symbol>
+    <symbol id="i-eth" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16" fill="#627eea"/>
+      <path fill="#fff" fill-opacity=".95" d="M16.1 6.5l.1.4v13.2l-.1.1-6.1-3.6 6.1-10.1z"/>
+      <path fill="#fff" fill-opacity=".7" d="M16.1 6.5l6.1 10.1-6.1 3.6V6.5z"/>
+      <path fill="#fff" fill-opacity=".95" d="M16.1 21.6l-.1.1v4.3l.1.3 6.1-8.6-6.1 3.9z"/>
+      <path fill="#fff" fill-opacity=".7" d="M16.1 26.3v-4.7l-6.1-3.9 6.1 8.6z"/>
+      <path fill="#fff" fill-opacity=".2" d="M16.1 20.2l6.1-3.6-6.1-2.8v6.4z"/>
+      <path fill="#fff" fill-opacity=".5" d="M10 16.6l6.1 3.6v-6.4L10 16.6z"/>
+    </symbol>
+    <symbol id="i-sol" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16" fill="#141414"/>
+      <path fill="#9945ff" d="M9.2 20.4a.7.7 0 0 1 .5-.2h13.6c.3 0 .5.4.3.6l-2.3 2.3a.7.7 0 0 1-.5.2H7.2c-.3 0-.5-.4-.3-.6l2.3-2.3z"/>
+      <path fill="#14f195" d="M9.2 14.9a.7.7 0 0 1 .5-.2h13.6c.3 0 .5.4.3.6l-2.3 2.3a.7.7 0 0 1-.5.2H7.2c-.3 0-.5-.4-.3-.6l2.3-2.3z"/>
+      <path fill="#fff" d="M23.1 11.7l-2.3-2.3a.7.7 0 0 0-.5-.2H6.7c-.3 0-.5.4-.3.6l2.3 2.3c.1.1.3.2.5.2h13.6c.3 0 .5-.4.3-.6z"/>
+    </symbol>
+    <symbol id="i-trx" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16" fill="#ef0027"/>
+      <path fill="#fff" d="M8.2 9.2l15.4 2.4-7.7 12.7L8.2 9.2zm1.8 1.6l5.4 10.4 5.6-9.2-11-1.2z"/>
+    </symbol>
+    <symbol id="i-nvda" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16" fill="#76b900"/>
+      <text x="16" y="21.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">N</text>
+    </symbol>
+  </svg>
 
-    <!-- TOP TICKER BAR -->
-    <div class="bg-[#0b0e11] border-b border-[#232d3f]/60 text-xs text-muted py-2 px-4 overflow-x-auto whitespace-nowrap">
-        <div class="max-w-7xl mx-auto flex items-center justify-between space-x-6">
-            <div class="flex items-center space-x-6">
-                <span class="flex items-center space-x-1.5 text-emerald-400 font-medium">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>HEALTHY</span>
-                    <span class="text-muted">2%</span>
-                </span>
-                <span>BNB/USDT <strong class="text-white">730.08</strong> <span class="text-emerald-400">+1.46%</span></span>
-                <span>XRP/USDT <strong class="text-white">1.3398</strong> <span class="text-red-400">-0.02%</span></span>
-                <span>ADA/USDT <strong class="text-white">0.2300</strong> <span class="text-red-400">-0.03%</span></span>
-                <span>DOGE/USDT <strong class="text-white">0.08197</strong> <span class="text-emerald-400">+0.03%</span></span>
-                <span>DOT/USDT <strong class="text-white">1.1850</strong> <span class="text-emerald-400">+0.06%</span></span>
-                <span>AVAX/USDT <strong class="text-white">10.061</strong> <span class="text-emerald-400">+0.04%</span></span>
-            </div>
-            <div class="hidden lg:flex items-center space-x-4 text-muted">
-                <span>03:28:51 UTC</span>
-                <span><i class="fa-solid fa-wifi text-emerald-400 mr-1"></i> 16ms</span>
-                <span class="text-accent"><i class="fa-solid fa-bolt mr-1"></i> Bonus</span>
-                <button onclick="openComingSoon('Support Center')" class="hover:text-white transition"><i class="fa-solid fa-headset mr-1"></i> Support</button>
-            </div>
-        </div>
-    </div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" id="homeLink" href="https://cryptobeex.com">
+        <span class="mark">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5l5.2 3v6L8 14.5 2.8 10.5v-6L8 1.5z" stroke="white" stroke-width="1.4"/>
+          </svg>
+        </span>
+        CryptoBeeX
+      </a>
+      <div class="nav-links">
+        <a href="#markets">Markets</a>
+        <a href="#crypto">Crypto</a>
+        <a href="#perpetual">Perpetual</a>
+        <a href="#options">Options</a>
+        <a href="#mcp">MCP</a>
+      </div>
+      <a class="btn" data-path="/signup" href="https://cryptobeex.com/signup">Open account</a>
+    </nav>
 
-    <!-- MAIN NAVBAR -->
-    <header class="border-b border-[#232d3f] bg-[#0b0e11]/90 backdrop-blur-md sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-8">
-                <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-extrabold text-xl shadow-lg shadow-amber-500/20">
-                        ⬡
-                    </div>
-                    <span class="text-xl font-bold tracking-tight text-white">Crypto<span class="text-accent">BeeX</span></span>
-                </div>
-                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-muted">
-                    <button onclick="openComingSoon('Buy Crypto Portal')" class="hover:text-white transition">Buy Crypto</button>
-                    <button onclick="openComingSoon('Markets Overview')" class="hover:text-white transition">Markets</button>
-                    <button onclick="openComingSoon('Spot & Derivative Trading Desk')" class="hover:text-white transition">Trade <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></button>
-                    <button onclick="openComingSoon('Earn & Finance Hub')" class="hover:text-white transition">Finance <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></button>
-                    <button onclick="openComingSoon('Rewards Hub')" class="hover:text-white transition">Rewards Hub</button>
-                </nav>
-            </div>
-            <div class="flex items-center space-x-3">
-                <button onclick="openComingSoon('Theme Toggle')" class="p-2 rounded-xl bg-[#12161c] border border-[#232d3f] text-muted hover:text-white transition">
-                    <i class="fa-solid fa-sun text-sm"></i>
-                </button>
-                <button onclick="openComingSoon('Log In Portal')" class="text-sm font-semibold text-white px-4 py-2 hover:text-accent transition">Log In</button>
-                <button onclick="openComingSoon('Sign Up & Waitlist')" class="btn-amber px-5 py-2 rounded-xl text-sm shadow-md">Sign Up</button>
-            </div>
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="kicker">Crypto · Stocks · Options · Perpetual · MCP</div>
+        <h1>Five markets.<br /><span>One venue.</span></h1>
+        <p class="lede">Trade spot crypto, tokenized stocks, options, and perpetual contracts. Then hand the same book to an MCP agent when you want the machine to watch it.</p>
+        <div class="cta-row">
+          <a class="btn" data-path="/" href="https://cryptobeex.com">Enter CryptoBeeX</a>
+          <a class="btn ghost" data-path="/markets" href="https://cryptobeex.com/markets">View markets</a>
         </div>
+        <div class="domain">Live on <a id="domainLink" href="https://cryptobeex.com">cryptobeex.com</a></div>
+      </div>
+      <div class="stage" id="markets" aria-label="Market snapshot">
+        <div class="orbit"></div>
+        <div class="coin c1"><svg viewBox="0 0 32 32"><use href="#i-btc"/></svg></div>
+        <div class="coin c2"><svg viewBox="0 0 32 32"><use href="#i-eth"/></svg></div>
+        <div class="coin c3"><svg viewBox="0 0 32 32"><use href="#i-sol"/></svg></div>
+        <div class="coin c4"><svg viewBox="0 0 32 32"><use href="#i-trx"/></svg></div>
+        <div class="coin c5"><svg viewBox="0 0 32 32"><use href="#i-nvda"/></svg></div>
+        <aside class="panel">
+          <div class="tape"><div class="tape-track" id="tape"></div></div>
+          <div class="book">
+            <div class="row"><span class="pair"><svg viewBox="0 0 32 32"><use href="#i-btc"/></svg>BTC / USDT</span><span>Spot</span><span class="up">+1.84%</span></div>
+            <div class="row"><span class="pair"><svg viewBox="0 0 32 32"><use href="#i-nvda"/></svg>NVDA / USDT</span><span>Stock</span><span class="up">+0.62%</span></div>
+            <div class="row"><span class="pair"><svg viewBox="0 0 32 32"><use href="#i-eth"/></svg>ETH-24000-C</span><span>Option</span><span class="down">−3.10%</span></div>
+            <div class="row"><span class="pair"><svg viewBox="0 0 32 32"><use href="#i-trx"/></svg>TRXUSDT</span><span>Perp</span><span class="up">+1.21%</span></div>
+          </div>
+          <div class="bar"><i></i></div>
+        </aside>
+      </div>
     </header>
 
-    <!-- CONTENT BODY -->
-    <main class="flex-grow">
-
-        <!-- COMING SOON BANNER ALERT -->
-        <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/10 to-transparent border-b border-amber-500/30 py-2.5 px-4 text-center">
-            <div class="max-w-7xl mx-auto flex items-center justify-center space-x-2 text-xs sm:text-sm font-medium text-amber-300">
-                <i class="fa-solid fa-bullhorn animate-bounce"></i>
-                <span>CryptoBeeX F&O and Stock CFD Platform is currently in Private Beta. Register below for instant early access!</span>
-                <button onclick="openComingSoon('VIP Early Access')" class="underline font-bold hover:text-white ml-2">Join Waitlist &rarr;</button>
-            </div>
+    <section class="products" aria-label="Products">
+      <a class="card wide" id="crypto" data-path="/spot/BTC/USDT" href="https://cryptobeex.com/spot/BTC/USDT">
+        <div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 32 32"><use href="#i-btc"/></svg></div>
+          <div class="tag">01 · Crypto</div>
+          <h2>Spot, without the noise.</h2>
+          <p>BTC, ETH, SOL, and the long tail. Order book, last price, and a chart that stays on the pair you opened.</p>
+          <div class="float-coins">
+            <span><svg viewBox="0 0 32 32"><use href="#i-btc"/></svg></span>
+            <span><svg viewBox="0 0 32 32"><use href="#i-eth"/></svg></span>
+            <span><svg viewBox="0 0 32 32"><use href="#i-sol"/></svg></span>
+          </div>
         </div>
-
-        <!-- SECTION 1: TOP TOKENS & TRADING HUB -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center">
-            
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-6">
-                <i class="fa-solid fa-bolt"></i>
-                <span>Live Spot & Derivative Trading Hub</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-4">
-                Start Strong with <span class="text-accent">Top Tokens</span>
-            </h1>
-            <p class="text-muted text-base sm:text-lg max-w-2xl mx-auto mb-10">
-                Trade 200+ crypto pairs & global stock CFDs with ultra-low latency on CryptoBeeX.
-            </p>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
-                <div class="crypto-card p-4 text-center">
-                    <p class="text-xs text-muted mb-1">24H VOLUME</p>
-                    <p class="text-xl sm:text-2xl font-bold text-white">$4.85 Billion</p>
-                </div>
-                <div class="crypto-card p-4 text-center">
-                    <p class="text-xs text-muted mb-1">LATENCY</p>
-                    <p class="text-xl sm:text-2xl font-bold text-white">&lt; 10ms</p>
-                </div>
-                <div class="crypto-card p-4 text-center">
-                    <p class="text-xs text-muted mb-1">ACTIVE TRADERS</p>
-                    <p class="text-xl sm:text-2xl font-bold text-white">1.2M+</p>
-                </div>
-                <div class="crypto-card p-4 text-center">
-                    <p class="text-xs text-muted mb-1">RESERVE PROOF</p>
-                    <p class="text-xl sm:text-2xl font-bold text-emerald-400">100% Verified</p>
-                </div>
-            </div>
-
-            <!-- Interactive Trading Preview Box matching screenshot 1 -->
-            <div class="crypto-card p-6 lg:p-8 max-w-6xl mx-auto text-left grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-lg">₿</div>
-                            <div>
-                                <h3 class="text-lg font-bold text-white">BTC/USDT</h3>
-                                <p class="text-xs text-muted">Perpetual Futures & Spot</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-2xl font-extrabold text-white">82,171.00</span>
-                            <span class="text-emerald-400 text-sm font-semibold ml-2">+1.09%</span>
-                        </div>
-                    </div>
-                    <!-- Simulated SVG Live Chart -->
-                    <div class="h-48 w-full bg-[#0b0e11] rounded-xl p-3 border border-[#232d3f] flex items-end">
-                        <svg viewBox="0 0 500 150" class="w-full h-full stroke-amber-400 fill-none" style="stroke-width: 2.5;">
-                            <path d="M 0 120 Q 50 100, 100 80 T 200 60 T 300 110 T 400 40 T 500 70" />
-                            <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#f0b90b" stop-opacity="0.3"/>
-                                <stop offset="100%" stop-color="#f0b90b" stop-opacity="0"/>
-                            </linearGradient>
-                            <path d="M 0 120 Q 50 100, 100 80 T 200 60 T 300 110 T 400 40 T 500 70 L 500 150 L 0 150 Z" fill="url(#grad)" stroke="none"/>
-                        </svg>
-                    </div>
-                </div>
-                
-                <div class="space-y-3">
-                    <div onclick="openComingSoon('BTC/USDT Trading')" class="crypto-card p-3.5 flex items-center justify-between cursor-pointer hover:bg-[#1a212c]">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-amber-400 font-bold">₿</span>
-                            <span class="text-sm font-semibold text-white">BTC/USDT</span>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-white">82,171.00</p>
-                            <span class="text-xs text-emerald-400">+1.09%</span>
-                        </div>
-                    </div>
-                    <div onclick="openComingSoon('ETH/USDT Trading')" class="crypto-card p-3.5 flex items-center justify-between cursor-pointer hover:bg-[#1a212c]">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-blue-400 font-bold">Ξ</span>
-                            <span class="text-sm font-semibold text-white">ETH/USDT</span>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-white">2,443.41</p>
-                            <span class="text-xs text-emerald-400">+3.01%</span>
-                        </div>
-                    </div>
-                    <div onclick="openComingSoon('BNB/USDT Trading')" class="crypto-card p-3.5 flex items-center justify-between cursor-pointer hover:bg-[#1a212c]">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-amber-500 font-bold">BNB</span>
-                            <span class="text-sm font-semibold text-white">BNB/USDT</span>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-white">730.08</p>
-                            <span class="text-xs text-emerald-400">+1.46%</span>
-                        </div>
-                    </div>
-                    <div onclick="openComingSoon('TRX/USDT Trading')" class="crypto-card p-3.5 flex items-center justify-between cursor-pointer hover:bg-[#1a212c]">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-red-500 font-bold">TRX</span>
-                            <span class="text-sm font-semibold text-white">TRX/USDT</span>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-white">0.3352</p>
-                            <span class="text-xs text-emerald-400">+1.48%</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- SECTION 2: CRYPTO F&O TRADING (Matching Screenshot 2) -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center border-t border-[#232d3f]/40">
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
-                <i class="fa-solid fa-chart-pie"></i>
-                <span>CRYPTOBEEK CFD HUB</span>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-3">
-                Crypto F&O <span class="text-accent">Trading</span>
-            </h2>
-            <p class="text-muted text-sm sm:text-base mb-2">Simplified In 3 Steps</p>
-            <p class="text-muted text-xs sm:text-sm max-w-xl mx-auto mb-12">
-                A Smooth Onboarding Experience Designed To Get You Started Instantly, Paired With Powerful Tools To Manage Your Portfolio With Confidence.
-            </p>
-
-            <!-- 3 Steps Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-                <div class="crypto-card p-6 text-left relative">
-                    <div class="w-8 h-8 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-sm mb-4">1</div>
-                    <h3 class="text-lg font-bold text-white mb-2">Sign Up</h3>
-                    <p class="text-xs text-muted leading-relaxed">Get started in seconds using your email or phone number. Set up your account and begin your journey effortlessly.</p>
-                </div>
-                <div class="crypto-card p-6 text-left relative">
-                    <div class="w-8 h-8 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-sm mb-4">2</div>
-                    <h3 class="text-lg font-bold text-white mb-2">Complete KYC</h3>
-                    <p class="text-xs text-muted leading-relaxed">Verify your identity with a quick and secure process. Finish your KYC in just a few minutes and unlock full access.</p>
-                </div>
-                <div class="crypto-card p-6 text-left relative">
-                    <div class="w-8 h-8 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-sm mb-4">3</div>
-                    <h3 class="text-lg font-bold text-white mb-2">Add Funds</h3>
-                    <p class="text-xs text-muted leading-relaxed">Deposit funds instantly with seamless INR support. Enjoy fast, secure transactions to start trading without delays.</p>
-                </div>
-                <div class="crypto-card p-6 text-left relative border-amber-500/40 bg-gradient-to-b from-[#12161c] to-[#1a212c]">
-                    <div class="w-8 h-8 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-sm mb-4"><i class="fa-solid fa-bolt"></i></div>
-                    <h3 class="text-lg font-bold text-white mb-2">Trade Now</h3>
-                    <p class="text-xs text-muted leading-relaxed mb-4">Access powerful tools & trade with confidence. Seize market opportunities anytime, anywhere.</p>
-                    <button onclick="openComingSoon('Trade Now Platform')" class="w-full btn-amber py-2 rounded-xl text-xs">Trade Now</button>
-                </div>
-            </div>
-
-            <!-- Fee & Leverage Strip -->
-            <div class="crypto-card p-6 max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
-                <div class="text-center sm:text-left sm:pl-6">
-                    <p class="text-2xl sm:text-3xl font-extrabold text-white">0.02%</p>
-                    <p class="text-xs text-muted uppercase tracking-wider">MAKER FEE</p>
-                </div>
-                <div class="text-center border-y sm:border-y-0 sm:border-x border-[#232d3f] py-4 sm:py-0">
-                    <p class="text-3xl sm:text-4xl font-extrabold text-accent">Upto 150x</p>
-                    <p class="text-xs text-muted uppercase tracking-wider">LEVERAGE</p>
-                </div>
-                <div class="text-center sm:text-right sm:pr-6">
-                    <p class="text-2xl sm:text-3xl font-extrabold text-white">0.05%</p>
-                    <p class="text-xs text-muted uppercase tracking-wider">TAKER FEE</p>
-                </div>
-            </div>
-
-            <div class="mt-12">
-                <h3 class="text-2xl font-bold text-white">Trade Global Equities via <span class="text-accent">Derivative Markets</span></h3>
-            </div>
-        </section>
-
-        <!-- SECTION 3: PASSIVE INCOME & EARNING (Matching Screenshots 3 & 4) -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center border-t border-[#232d3f]/40">
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
-                <i class="fa-solid fa-coins"></i>
-                <span>PASSIVE INCOME</span>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-3">
-                Make crypto work <span class="text-accent">for you</span>
-            </h2>
-            <p class="text-muted text-sm sm:text-base max-w-xl mx-auto mb-10">
-                Earn industry-leading yields on your idle assets — no expertise required.
-            </p>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mb-12">
-                <div class="crypto-card p-5">
-                    <p class="text-xl sm:text-2xl font-extrabold text-white mb-1">$2.4B+</p>
-                    <p class="text-xs text-muted uppercase">TOTAL VALUE LOCKED</p>
-                </div>
-                <div class="crypto-card p-5">
-                    <p class="text-xl sm:text-2xl font-extrabold text-white mb-1">180K+</p>
-                    <p class="text-xs text-muted uppercase">ACTIVE EARNERS</p>
-                </div>
-                <div class="crypto-card p-5">
-                    <p class="text-xl sm:text-2xl font-extrabold text-white mb-1">$1.2M+</p>
-                    <p class="text-xs text-muted uppercase">AVG. DAILY YIELD</p>
-                </div>
-                <div class="crypto-card p-5">
-                    <p class="text-xl sm:text-2xl font-extrabold text-emerald-400 mb-1">666%</p>
-                    <p class="text-xs text-muted uppercase">MAX APR</p>
-                </div>
-            </div>
-
-            <!-- Earning Box matching screenshot 3 -->
-            <div class="crypto-card p-6 lg:p-8 max-w-5xl mx-auto text-left grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <div class="space-y-4">
-                    <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold">
-                        <i class="fa-solid fa-fire"></i>
-                        <span>HOT</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">USDT Easy Earn APR</h3>
-                    <p class="text-xs text-muted">Flexible • No lock-up • Withdraw anytime</p>
-                    
-                    <div class="py-2">
-                        <span class="text-4xl sm:text-5xl font-extrabold text-emerald-400">666.00%</span>
-                        <span class="text-sm font-bold text-muted ml-2">APR</span>
-                    </div>
-                    
-                    <div class="w-full bg-[#0b0e11] h-2 rounded-full overflow-hidden border border-[#232d3f]">
-                        <div class="bg-gradient-to-r from-emerald-500 to-amber-400 w-[92%] h-full"></div>
-                    </div>
-                    <p class="text-xs text-muted">Market utilization: 92%</p>
-
-                    <button onclick="openComingSoon('Start Earning USDT')" class="btn-amber px-6 py-3 rounded-xl text-sm flex items-center space-x-2">
-                        <span>Start Earning</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-
-                <div class="space-y-4">
-                    <div class="crypto-card p-4 flex items-center justify-between cursor-pointer hover:bg-[#1a212c]" onclick="openComingSoon('BTC Savings')">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-9 h-9 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">₿</div>
-                            <div>
-                                <p class="text-sm font-bold text-white">BTC Savings APR</p>
-                                <p class="text-xs text-muted">Secure • Low risk</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-emerald-400">2.30%</p>
-                            <i class="fa-solid fa-arrow-right text-xs text-muted"></i>
-                        </div>
-                    </div>
-
-                    <div class="crypto-card p-4 flex items-center justify-between cursor-pointer hover:bg-[#1a212c]" onclick="openComingSoon('ETH Savings')">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-9 h-9 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">Ξ</div>
-                            <div>
-                                <p class="text-sm font-bold text-white">ETH Savings APR</p>
-                                <p class="text-xs text-muted">Stake & earn</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-bold text-emerald-400">0.80%</p>
-                            <i class="fa-solid fa-arrow-right text-xs text-muted"></i>
-                        </div>
-                    </div>
-
-                    <div class="crypto-card p-3 text-center">
-                        <p class="text-xs text-muted mb-1">More Assets Available</p>
-                        <button onclick="openComingSoon('All Earning Products')" class="text-accent text-xs font-semibold hover:underline">View all earning products &rarr;</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-12">
-                <button onclick="openComingSoon('Start Earning Now')" class="btn-amber px-8 py-3.5 rounded-xl text-sm font-bold shadow-lg">
-                    Start Earning Now &rarr;
-                </button>
-                <p class="text-[11px] text-muted mt-3">No minimum. Withdraw anytime. No hidden fees.</p>
-            </div>
-        </section>
-
-        <!-- SECTION 4: INSTITUTIONAL GRADE SECURITY (Matching Screenshot 5) -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center border-t border-[#232d3f]/40">
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>INSTITUTIONAL GRADE SECURITY</span>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-3">
-                Why Trade on <span class="text-accent">CryptoBeeX</span>?
-            </h2>
-            <p class="text-muted text-sm sm:text-base max-w-xl mx-auto mb-12">
-                Built for professional traders and retail investors alike with unmatched liquidity & security.
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-left max-w-6xl mx-auto">
-                <div class="crypto-card p-6">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4 text-lg">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-2">100% Reserve Proof</h3>
-                    <p class="text-xs text-muted leading-relaxed">All user assets are backed 1:1 in cold storage multi-signature vaults with real-time Merkle tree audits.</p>
-                </div>
-
-                <div class="crypto-card p-6">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4 text-lg">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-2">Sub-10ms Matching</h3>
-                    <p class="text-xs text-muted leading-relaxed">High-frequency order matching engine processing 100,000+ transactions per second with zero slippage.</p>
-                </div>
-
-                <div class="crypto-card p-6">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4 text-lg">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-2">Crypto + Stock CFDs</h3>
-                    <p class="text-xs text-muted leading-relaxed">Trade Tesla, Nvidia, Apple, and 200+ crypto pairs directly using your USDT collateral up to 20x leverage.</p>
-                </div>
-
-                <div class="crypto-card p-6">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4 text-lg">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-2">24/7 VIP Assistance</h3>
-                    <p class="text-xs text-muted leading-relaxed">Dedicated multilingual support team ready 24 hours a day to resolve trading or deposit queries in seconds.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-[#232d3f] bg-[#0b0e11] py-8 text-xs text-muted">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between">
-            <div class="flex items-center space-x-2 mb-4 sm:mb-0">
-                <div class="w-7 h-7 rounded-lg bg-amber-500 flex items-center justify-center text-black font-extrabold text-sm">⬡</div>
-                <span class="text-white font-bold">CryptoBeeX F&O Platform</span>
-            </div>
-            <p>&copy; 2026 CryptoBeeX. All rights reserved. Global Derivative Markets & Stock CFDs.</p>
-            <div class="flex space-x-6 mt-4 sm:mt-0">
-                <a href="#" class="hover:text-white transition">Privacy</a>
-                <a href="#" class="hover:text-white transition">Terms</a>
-                <a href="#" class="hover:text-white transition">API Docs</a>
-            </div>
+        <div class="go">Trade spot →</div>
+      </a>
+      <a class="card" id="stocks" data-path="/markets" href="https://cryptobeex.com/markets">
+        <div>
+          <div class="ico" style="background:#f3f8e8"><svg width="26" height="26" viewBox="0 0 32 32"><use href="#i-nvda"/></svg></div>
+          <div class="tag" style="color: var(--gold)">02 · Stocks</div>
+          <h2>TradFi pairs.</h2>
+          <p>Stocks, ETFs, and commodities quoted next to crypto, on the same account.</p>
         </div>
+        <div class="go">Open TradFi →</div>
+      </a>
+      <a class="card" id="options" data-path="/option" href="https://cryptobeex.com/option">
+        <div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 32 32"><use href="#i-eth"/></svg></div>
+          <div class="tag">03 · Options</div>
+          <h2>Calls and puts.</h2>
+          <p>Strike chain, IV, and a payoff view before you send the order.</p>
+          <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 280 72" fill="none">
+              <path d="M8 58 H272" stroke="#e7e4f2" stroke-width="1"/>
+              <path d="M20 50 C70 50 90 50 120 36 C150 22 170 14 250 8" stroke="#20b26c" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M20 18 C80 18 100 28 140 46 C170 58 200 58 250 58" stroke="#f6465d" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="120" cy="36" r="3.5" fill="#6d4aff"/>
+              <text x="126" y="32" fill="#6d4aff" font-size="10" font-family="IBM Plex Mono, monospace">IV</text>
+            </svg>
+          </div>
+        </div>
+        <div class="go">Open options →</div>
+      </a>
+      <a class="card" id="perpetual" data-path="/futures/BTCUSDT" href="https://cryptobeex.com/futures/BTCUSDT">
+        <div>
+          <div class="ico" style="background:#fff1f2"><svg width="26" height="26" viewBox="0 0 32 32"><use href="#i-trx"/></svg></div>
+          <div class="tag" style="color: var(--green)">04 · Perpetual</div>
+          <h2>Long or short.</h2>
+          <p>Linear perpetuals with mark price, funding, and TP/SL on the position.</p>
+          <div class="scene" aria-hidden="true">
+            <svg viewBox="0 0 280 72" fill="none">
+              <path d="M8 36 H272" stroke="#e7e4f2" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="28" y="28" width="10" height="22" rx="2" fill="#f6465d"/>
+              <path d="M33 18 V58" stroke="#f6465d" stroke-width="1.4"/>
+              <rect x="70" y="22" width="10" height="26" rx="2" fill="#20b26c"/>
+              <path d="M75 14 V56" stroke="#20b26c" stroke-width="1.4"/>
+              <rect x="112" y="16" width="10" height="30" rx="2" fill="#20b26c"/>
+              <path d="M117 10 V54" stroke="#20b26c" stroke-width="1.4"/>
+              <rect x="154" y="24" width="10" height="20" rx="2" fill="#f6465d"/>
+              <path d="M159 16 V52" stroke="#f6465d" stroke-width="1.4"/>
+              <rect x="196" y="20" width="10" height="24" rx="2" fill="#20b26c"/>
+              <path d="M201 12 V52" stroke="#20b26c" stroke-width="1.4"/>
+              <path d="M236 30 h28" stroke="#6d4aff" stroke-width="1.6" stroke-dasharray="2 2"/>
+              <text x="214" y="24" fill="#6d4aff" font-size="10" font-family="IBM Plex Mono, monospace">TP</text>
+            </svg>
+          </div>
+        </div>
+        <div class="go">Trade perpetual →</div>
+      </a>
+      <a class="card" href="#mcp">
+        <div>
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 8h8v8H8z" stroke="#6d4aff" stroke-width="1.6"/><path d="M4 12h4M16 12h4M12 4v4M12 16v4" stroke="#6d4aff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div class="tag">05 · MCP</div>
+          <h2>Agent on the book.</h2>
+          <p>A Model Context Protocol server over the same markets. Read prices, then act only after you confirm.</p>
+        </div>
+        <div class="go">See MCP →</div>
+      </a>
+    </section>
+
+    <section class="shots" aria-label="Product screens">
+      <a class="shot" data-path="/futures/BTCUSDT" href="https://cryptobeex.com/futures/BTCUSDT">
+        <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span> Perpetual <span>XRPUSDT</span></div>
+        <img src="platform/perpetual.jpg" alt="CryptoBeeX perpetual chart with order book and long short ticket" />
+        <figcaption>Chart, Bollinger bands, order book, and one-click long or short on the same screen.</figcaption>
+      </a>
+      <a class="shot" data-path="/option" href="https://cryptobeex.com/option">
+        <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span> Options · TradFi <span>NVDA-USDT</span></div>
+        <img src="platform/options.jpg" alt="CryptoBeeX options chain for NVDA with calls and puts" />
+        <figcaption>Calls and puts around the strike, with mark, bid, ask, and time to expiry.</figcaption>
+      </a>
+    </section>
+
+    <section class="mcp" id="mcp">
+      <div>
+        <div class="kicker">Model Context Protocol</div>
+        <h2 style="font-size:clamp(32px,4vw,44px);letter-spacing:-0.045em;margin:10px 0;">Let an agent read the market. You still confirm the order.</h2>
+        <p class="lede">MCP tools sit on the CryptoBeeX APIs: markets, order book, positions, then place and cancel only when you allow it.</p>
+        <a class="btn" data-path="/trading-copilot" href="https://cryptobeex.com/trading-copilot">Open Trading Copilot</a>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div><span class="g">tool</span> markets.list</div>
+        <div class="ok">BTCUSDT&nbsp;&nbsp;67,420&nbsp;&nbsp;perp</div>
+        <div class="ok">NVDAUSDT&nbsp;&nbsp;142.18&nbsp;&nbsp;stock</div>
+        <div><span class="g">tool</span> positions.get</div>
+        <div class="ok">TRXUSDT&nbsp;&nbsp;LONG&nbsp;&nbsp;200&nbsp;&nbsp;entry 0.2747</div>
+        <div><span class="g">tool</span> order.place <span style="color:#707a8a">await confirm</span><span class="cursor"></span></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© CryptoBeeX</span>
+      <a id="footerDomain" href="https://cryptobeex.com">cryptobeex.com</a>
     </footer>
+  </div>
+  <script>
+    const SITE = "https://cryptobeex.com";
+    document.querySelectorAll("[data-path]").forEach((el) => {
+      el.href = SITE.replace(/\/$/, "") + el.getAttribute("data-path");
+    });
+    document.getElementById("homeLink").href = SITE;
+    document.getElementById("domainLink").href = SITE;
+    document.getElementById("domainLink").textContent = SITE.replace(/^https?:\/\//, "");
+    document.getElementById("footerDomain").href = SITE;
+    document.getElementById("footerDomain").textContent = SITE.replace(/^https?:\/\//, "");
 
-    <!-- INTERACTIVE COMING SOON / VIP WAITLIST MODAL -->
-    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="crypto-card max-w-md w-full p-6 sm:p-8 relative bg-[#12161c] border border-amber-500/30 shadow-2xl animate-scale-up">
-            
-            <button onclick="closeComingSoon()" class="absolute top-4 right-4 text-muted hover:text-white p-2">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-
-            <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
-                    <i class="fa-solid fa-rocket"></i>
-                </div>
-                <h3 id="modal-title" class="text-xl font-bold text-white">CryptoBeeX Private Beta</h3>
-                <p id="modal-subtitle" class="text-xs text-muted mt-1">This feature is launching soon. Secure your spot on the VIP waitlist to get $100 bonus credit upon launch.</p>
-            </div>
-
-            <form id="waitlist-form" onsubmit="submitWaitlist(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-medium text-muted mb-1.5">Your Email Address</label>
-                    <input type="email" id="waitlist-email" required placeholder="name@example.com" 
-                        class="w-full px-4 py-3 bg-[#0b0e11] border border-[#232d3f] rounded-xl text-white text-sm focus:outline-none focus:border-amber-400">
-                </div>
-                <button type="submit" class="w-full btn-amber py-3.5 rounded-xl text-sm font-bold shadow-md cursor-pointer">
-                    Join VIP Waitlist
-                </button>
-            </form>
-
-            <div id="modal-success" class="hidden text-center py-4">
-                <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-3 text-xl">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h4 class="text-white font-bold text-base">You're on the Priority List!</h4>
-                <p class="text-xs text-muted mt-1">We've reserved your early access key. Check your inbox when the server goes live.</p>
-                <button onclick="closeComingSoon()" class="mt-4 px-6 py-2 bg-[#232d3f] text-white text-xs rounded-xl hover:bg-[#2d3a4f]">Close Window</button>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT FOR MODAL & INTERACTIONS -->
-    <script>
-        function openComingSoon(featureName) {
-            const modal = document.getElementById('modal-backdrop');
-            const title = document.getElementById('modal-title');
-            const subtitle = document.getElementById('modal-subtitle');
-            
-            if (featureName) {
-                title.innerText = featureName + " - Coming Soon";
-            } else {
-                title.innerText = "CryptoBeeX F&O Platform";
-            }
-            
-            document.getElementById('waitlist-form').classList.remove('hidden');
-            document.getElementById('modal-success').classList.add('hidden');
-            document.getElementById('waitlist-email').value = '';
-            
-            modal.classList.remove('hidden');
-        }
-
-        function closeComingSoon() {
-            document.getElementById('modal-backdrop').classList.add('hidden');
-        }
-
-        function submitWaitlist(event) {
-            event.preventDefault();
-            const email = document.getElementById('waitlist-email').value;
-            if(email) {
-                document.getElementById('waitlist-form').classList.add('hidden');
-                document.getElementById('modal-success').classList.remove('hidden');
-            }
-        }
-
-        // Close modal on background click
-        window.onclick = function(event) {
-            const modal = document.getElementById('modal-backdrop');
-            if (event.target === modal) {
-                closeComingSoon();
-            }
-        }
-    </script>
+    const ticks = [
+      ["i-btc", "BTC", "+1.84%"],
+      ["i-eth", "ETH", "+0.92%"],
+      ["i-sol", "SOL", "−0.41%"],
+      ["i-nvda", "NVDA", "+0.62%"],
+      ["i-trx", "TRX", "+0.07%"]
+    ];
+    const tape = document.getElementById("tape");
+    const paint = (list) => list.map(([icon, s, p]) => {
+      const down = p.startsWith("−") || p.startsWith("-");
+      return '<span class="chip"><svg viewBox="0 0 32 32"><use href="#' + icon + '"/></svg>' + s + ' <b class="' + (down ? "down" : "up") + '">' + p + "</b></span>";
+    }).join("");
+    tape.innerHTML = paint(ticks) + paint(ticks);
+  </script>
 </body>
 </html>
